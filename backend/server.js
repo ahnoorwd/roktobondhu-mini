@@ -1,0 +1,28 @@
+require('dotenv').config();
+const express = require('express');
+const cors = require('cors');
+const path = require('path');
+const connectDB = require('./config/db');
+
+const app = express();
+
+// 1. connect to MongoDB
+connectDB();
+
+// 2. middleware
+app.use(cors());          // allow requests from the browser
+app.use(express.json());  // read JSON data from requests
+
+// 3. test route
+app.get('/api/health', (req, res) => {
+  res.json({ status: 'ok', app: 'RoktoBondhu Mini' });
+});
+
+// 4. serve the frontend folder
+app.use(express.static(path.join(__dirname, '../frontend')));
+
+// 5. start the server
+const PORT = process.env.PORT || 5000;
+app.listen(PORT, () => {
+  console.log(`🚀 Server running on http://localhost:${PORT}`);
+});
