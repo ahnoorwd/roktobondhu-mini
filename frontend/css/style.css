@@ -245,3 +245,109 @@ a { text-decoration: none; color: inherit; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .fade-up, .reveal { opacity: 1; transform: none; }
 }
+
+
+/* ===== 8. AUTH PAGES ===== */
+.auth-page { min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr; }
+
+.auth-side {
+  background: var(--grad); color: #fff;
+  display: flex; flex-direction: column; justify-content: center;
+  padding: 4rem; position: relative; overflow: hidden;
+}
+.auth-side .logo { color: #fff; position: relative; }
+.auth-side .logo-accent { color: #fecdd3; }
+.auth-side .logo-drop { background: #fff; }
+.auth-side h2 { font-size: clamp(1.8rem, 3vw, 2.6rem); line-height: 1.2; margin: 1.5rem 0 1rem; position: relative; }
+.auth-side p { opacity: 0.9; max-width: 380px; position: relative; }
+
+.auth-bubble { position: absolute; border-radius: 50%; background: rgba(255, 255, 255, 0.12); animation: float 6s ease-in-out infinite; }
+.b1 { width: 240px; height: 240px; right: -70px; top: -70px; }
+.b2 { width: 150px; height: 150px; left: -50px; bottom: 40px; animation-delay: 1s; }
+.b3 { width: 80px; height: 80px; right: 22%; bottom: 15%; animation-delay: 2s; }
+
+.auth-main { display: flex; align-items: center; justify-content: center; padding: 2.5rem 1.5rem; }
+.auth-card { width: 100%; max-width: 440px; }
+.auth-card h1 { color: var(--dark); font-size: 1.9rem; }
+.auth-card .subtitle { color: var(--muted); margin-bottom: 1.8rem; }
+.auth-back { display: inline-block; margin-bottom: 1.5rem; color: var(--muted); font-size: 0.9rem; }
+.auth-back:hover { color: var(--primary); }
+.auth-switch { text-align: center; margin-top: 1.5rem; color: var(--muted); }
+.auth-switch a { color: var(--primary); font-weight: 600; }
+
+/* ===== 9. FORMS (reused later) ===== */
+.form-group { margin-bottom: 1.1rem; }
+.form-group label { display: block; font-weight: 600; font-size: 0.9rem; color: var(--dark); margin-bottom: 0.4rem; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.input {
+  width: 100%; padding: 0.8rem 1rem;
+  border: 2px solid #f3d4d7; border-radius: 12px;
+  font: inherit; font-size: 0.95rem;
+  background: var(--surface); color: var(--text);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.input:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 4px rgba(220, 38, 38, 0.12); }
+textarea.input { resize: vertical; min-height: 100px; }
+
+.password-wrap { position: relative; }
+.toggle-pass {
+  position: absolute; right: 0.8rem; top: 50%; transform: translateY(-50%);
+  background: none; border: none; cursor: pointer; font-size: 1.1rem;
+}
+
+.btn-block { width: 100%; padding: 0.9rem; font-size: 1rem; margin-top: 0.5rem; }
+.btn:disabled { opacity: 0.7; cursor: not-allowed; transform: none; }
+
+/* blood group picker */
+.blood-picker { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.5rem; }
+.blood-picker input { display: none; }
+.blood-picker label {
+  margin: 0; text-align: center; padding: 0.6rem 0;
+  border: 2px solid #f3d4d7; border-radius: 10px;
+  font-weight: 700; color: var(--primary); cursor: pointer;
+  transition: all 0.2s;
+}
+.blood-picker label:hover { border-color: var(--primary); }
+.blood-picker input:checked + label {
+  background: var(--grad); color: #fff; border-color: transparent;
+  transform: scale(1.06); box-shadow: 0 6px 14px rgba(220, 38, 38, 0.3);
+}
+
+/* toast messages */
+.toast {
+  position: fixed; bottom: 24px; left: 50%;
+  transform: translate(-50%, 120px); opacity: 0;
+  background: var(--dark); color: #fff;
+  padding: 0.9rem 1.4rem; border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  font-weight: 500; max-width: 90%; z-index: 999;
+  transition: all 0.35s ease;
+}
+.toast.show { transform: translate(-50%, 0); opacity: 1; }
+.toast.success { background: var(--success); }
+.toast.error { background: var(--primary); }
+
+@media (max-width: 900px) {
+  .auth-page { grid-template-columns: 1fr; }
+  .auth-side { padding: 2.5rem 1.5rem; text-align: center; align-items: center; }
+  .auth-side h2 { margin: 1rem 0 0.5rem; }
+  .auth-side p { margin: auto; }
+}
+@media (max-width: 480px) {
+  .form-row { grid-template-columns: 1fr; }
+}
+
+/* ===== 10. DROPDOWN ===== */
+select.input {
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+  padding-right: 2.5rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23dc2626' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 1rem center;
+  background-size: 14px;
+}
+/* grey text while "Select district" is showing */
+select.input:has(option[value=""]:checked) { color: var(--muted); }
+select.input option { color: var(--text); }
