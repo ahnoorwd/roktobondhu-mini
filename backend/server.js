@@ -13,13 +13,24 @@ connectDB();
 app.use(cors());          // allow requests from the browser
 app.use(express.json());  // read JSON data from requests
 
-// 3. test route
+// // 3. test route
+// app.get('/api/health', (req, res) => {
+//   res.json({ status: 'ok', app: 'RoktoBondhu Mini' });
+// });
+
+// // 4. serve the frontend folder
+// app.use(express.static(path.join(__dirname, '../frontend')));
+
 app.get('/api/health', (req, res) => {
   res.json({ status: 'ok', app: 'RoktoBondhu Mini' });
 });
 
+// 3b. API routes
+app.use('/api/auth', require('./routes/auth'));
+
 // 4. serve the frontend folder
 app.use(express.static(path.join(__dirname, '../frontend')));
+
 
 // 5. start the server
 const PORT = process.env.PORT || 5000;
