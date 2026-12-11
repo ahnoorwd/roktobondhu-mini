@@ -1,0 +1,24 @@
+const mongoose = require('mongoose');
+
+const BLOOD_GROUPS = ['A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-'];
+
+const userSchema = new mongoose.Schema(
+  {
+    name:       { type: String, required: true, trim: true },
+    email:      { type: String, required: true, unique: true, lowercase: true, trim: true },
+    password:   { type: String, required: true, minlength: 6 },
+    bloodGroup: { type: String, enum: BLOOD_GROUPS, required: true },
+    district:   { type: String, required: true, trim: true },
+    phone:      { type: String, default: '' },
+    bio:        { type: String, default: '', maxlength: 200 },
+    lastDonation: { type: Date, default: null },
+    available:  { type: Boolean, default: true },
+
+    // follow system: lists of user IDs
+    followers: [{ type: mongoose.Schema.Types.ObjectId, ref: 'User' }],
+    following: [{ type: mongoose.Schema.Types.ObjectId, ref: 'User' }],
+  },
+  { timestamps: true } // adds createdAt and updatedAt automatically
+);
+
+module.exports = mongoose.model('User', userSchema);
