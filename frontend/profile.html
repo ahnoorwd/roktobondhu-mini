@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profile – RoktoBondhu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="feed.html" class="logo">
+        <span class="logo-drop"></span>
+        <span>Rokto<span class="logo-accent">Bondhu</span></span>
+      </a>
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="nav-links" id="navLinks">
+        <a href="feed.html">Feed</a>
+        <a href="donors.html">Find donors</a>
+        <a href="profile.html" id="navProfile">My profile</a>
+        <button class="btn btn-outline" id="logoutBtn">Logout</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container profile-page">
+    <section class="profile-card fade-up" id="profileCard">
+      <div class="skeleton" style="height:320px;margin:0"></div>
+    </section>
+
+    <h2 class="section-heading" id="postsHeading">Posts</h2>
+    <div id="postsList"></div>
+  </main>
+
+  <!-- ===== EDIT PROFILE POPUP ===== -->
+  <div class="modal" id="editModal" hidden>
+    <div class="modal-box">
+      <div class="modal-head">
+        <h2>Edit profile</h2>
+        <button class="modal-close" id="closeModal" type="button">✕</button>
+      </div>
+
+      <form id="editForm" novalidate>
+        <div class="form-group">
+          <label for="eName">Full name</label>
+          <input class="input" id="eName" placeholder="Your name">
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="eBlood">Blood group</label>
+            <select class="input" id="eBlood"></select>
+          </div>
+          <div class="form-group">
+            <label for="eDistrict">District</label>
+            <select class="input" id="eDistrict"></select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="ePhone">Phone</label>
+            <input class="input" id="ePhone" placeholder="01XXXXXXXXX">
+          </div>
+          <div class="form-group">
+            <label for="eLast">Last donation</label>
+            <input class="input" type="date" id="eLast">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="eBio">Bio</label>
+          <textarea class="input" id="eBio" maxlength="200" placeholder="A few words about you (max 200)"></textarea>
+        </div>
+
+        <label class="switch-label">
+          <span class="switch">
+            <input type="checkbox" id="eAvailable">
+            <span class="slider"></span>
+          </span>
+          Available to donate
+        </label>
+
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost" id="cancelEdit">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="saveBtn">Save changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/posts.js"></script>
+  <script src="js/profile.js"></script>
+</body>
+</html>

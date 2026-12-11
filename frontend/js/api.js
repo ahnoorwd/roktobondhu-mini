@@ -96,5 +96,8 @@ function timeAgo(date) {
   return new Date(date).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
 }
 
+const formatDate = (d) =>
+  new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+
 // logout button (on any page that has one)
 document.getElementById('logoutBtn')?.addEventListener('click', logout);

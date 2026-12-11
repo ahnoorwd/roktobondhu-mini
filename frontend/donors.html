@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Find donors – RoktoBondhu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="feed.html" class="logo">
+        <span class="logo-drop"></span>
+        <span>Rokto<span class="logo-accent">Bondhu</span></span>
+      </a>
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="nav-links" id="navLinks">
+        <a href="feed.html">Feed</a>
+        <a href="donors.html" class="active">Find donors</a>
+        <a href="profile.html">My profile</a>
+        <button class="btn btn-outline" id="logoutBtn">Logout</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container donors-page">
+    <div class="page-head fade-up">
+      <h1>Find blood donors 🩸</h1>
+      <p>Search donors by blood group and division, then call or follow them.</p>
+    </div>
+
+    <div class="donor-filters card-box fade-up delay-2">
+      <select class="input" id="fBlood"></select>
+      <select class="input" id="fDistrict"></select>
+      <label class="switch-label">
+        <span class="switch">
+          <input type="checkbox" id="fAvailable" checked>
+          <span class="slider"></span>
+        </span>
+        Available only
+      </label>
+    </div>
+
+    <p class="result-count" id="resultCount"></p>
+    <div class="donor-grid" id="donorGrid"></div>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/donors.js"></script>
+</body>
+</html>
