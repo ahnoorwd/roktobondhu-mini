@@ -59,3 +59,42 @@ document.querySelectorAll('.toggle-pass').forEach((btn) => {
     btn.textContent = input.type === 'password' ? '👁️' : '🙈';
   });
 });
+
+
+// ===== shared lists =====
+const BLOOD_GROUPS = ['A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-'];
+const DIVISIONS = ['Dhaka', 'Chattogram', 'Rajshahi', 'Khulna', 'Barishal', 'Sylhet', 'Rangpur', 'Mymensingh'];
+
+const optionsHtml = (list, placeholder) =>
+  `<option value="">${placeholder}</option>` +
+  list.map((item) => `<option value="${item}">${item}</option>`).join('');
+
+// ===== page helpers =====
+function requireLogin() {
+  if (!getToken()) window.location.href = 'login.html';
+}
+
+// stop people from injecting HTML/scripts through posts or comments
+function escapeHtml(text = '') {
+  return String(text).replace(/[&<>"']/g, (c) => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
+  }[c]));
+}
+
+const initials = (name = '?') =>
+  name.split(' ').filter(Boolean).map((w) => w[0]).join('').slice(0, 2).toUpperCase();
+
+function timeAgo(date) {
+  const s = Math.floor((Date.now() - new Date(date)) / 1000);
+  if (s < 60) return 'just now';
+  const m = Math.floor(s / 60);
+  if (m < 60) return `${m}m ago`;
+  const h = Math.floor(m / 60);
+  if (h < 24) return `${h}h ago`;
+  const d = Math.floor(h / 24);
+  if (d < 7) return `${d}d ago`;
+  return new Date(date).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+}
+
+// logout button (on any page that has one)
+document.getElementById('logoutBtn')?.addEventListener('click', logout);

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Feed – RoktoBondhu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- ===== APP NAVBAR ===== -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="feed.html" class="logo">
+        <span class="logo-drop"></span>
+        <span>Rokto<span class="logo-accent">Bondhu</span></span>
+      </a>
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="nav-links" id="navLinks">
+        <a href="feed.html" class="active">Feed</a>
+        <a href="donors.html">Find donors</a>
+        <a href="profile.html">My profile</a>
+        <button class="btn btn-outline" id="logoutBtn">Logout</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container feed-layout">
+    <!-- ===== LEFT: my card ===== -->
+    <aside class="sidebar">
+      <div class="side-card fade-up" id="meCard">
+        <div class="skeleton" style="height:220px;margin:0"></div>
+      </div>
+    </aside>
+
+    <!-- ===== CENTER: composer + posts ===== -->
+    <section class="feed-main">
+      <div class="composer card-box fade-up delay-2">
+        <div class="composer-top">
+          <div class="avatar" id="composerAvatar"></div>
+          <textarea class="input" id="postContent" maxlength="1000"
+            placeholder="Need blood, or want to share a donation story?"></textarea>
+        </div>
+
+        <div class="type-toggle">
+          <button type="button" class="type-btn active" data-type="request">🆘 Blood request</button>
+          <button type="button" class="type-btn" data-type="story">💬 Story</button>
+        </div>
+
+        <div class="request-fields" id="requestFields">
+          <select class="input" id="postBlood"></select>
+          <select class="input" id="postLocation"></select>
+          <label class="urgent-check"><input type="checkbox" id="postUrgent"> Urgent</label>
+        </div>
+
+        <div class="composer-bottom">
+          <span class="char-count" id="charCount">0 / 1000</span>
+          <button class="btn btn-primary" id="postBtn">Post</button>
+        </div>
+      </div>
+
+      <div class="filters">
+        <div class="chips">
+          <button class="chip-btn active" data-type="">All</button>
+          <button class="chip-btn" data-type="request">Requests</button>
+          <button class="chip-btn" data-type="story">Stories</button>
+        </div>
+        <select class="input filter-select" id="filterBlood"></select>
+      </div>
+
+      <div id="postsList"></div>
+    </section>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/feed.js"></script>
+</body>
+</html>
