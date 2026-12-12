@@ -1,172 +1,255 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>RoktoBondhu – Donate Blood, Save Lives</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" href="css/style.css" />
-  </head>
-  <body>
-    <!-- ===== NAVBAR ===== -->
-    <header class="navbar">
-      <div class="container nav-inner">
-        <a href="index.html" class="logo">
-          <span class="logo-drop"></span>
-          <span>Rokto<span class="logo-accent">Bondhu</span></span>
-        </a>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RoktoBondhu – Donate Blood, Save Lives</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
 
-        <button class="menu-btn" id="menuBtn" aria-label="Open menu">
-          <span></span><span></span><span></span>
-        </button>
+  <!-- ===== NAVBAR ===== -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="logo">
+        <span class="logo-drop"></span>
+        <span>Rokto<span class="logo-accent">Bondhu</span></span>
+      </a>
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="nav-links" id="navLinks">
+        <a href="#how">How it works</a>
+        <a href="#requests">Requests</a>
+        <a href="#faq">FAQ</a>
+        <a href="login.html" class="btn btn-outline" id="loginLink">Login</a>
+        <a href="register.html" class="btn btn-primary" id="joinLink">Join now</a>
+      </nav>
+    </div>
+  </header>
 
-        <nav class="nav-links" id="navLinks">
-          <a href="#features">Features</a>
-          <a href="#how">How it works</a>
-          <a href="login.html" class="btn btn-outline">Login</a>
-          <a href="register.html" class="btn btn-primary">Join now</a>
-        </nav>
-      </div>
-    </header>
+  <main>
+    <!-- ===== HERO ===== -->
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="hero-text fade-up">
+          <span class="badge online"><span class="dot"></span> 100% free · Blood donor community</span>
 
-    <main>
-      <!-- ===== HERO ===== -->
-      <section class="hero">
-        <div class="container hero-inner">
-          <div class="hero-text fade-up">
-            <span class="badge" id="statusBadge">
-              <span class="dot"></span>
-              <span id="serverStatus">Checking server...</span>
-            </span>
+          <h1>Every drop <span class="highlight">connects</span> a life.</h1>
+          <p>Find donors near you, post urgent blood requests, and follow the everyday heroes who keep Bangladesh alive.</p>
 
-            <h1>Every drop <span class="highlight">connects</span> a life.</h1>
-            <p>
-              Find donors near you, post urgent blood requests, and follow the
-              everyday heroes who keep Bangladesh alive.
-            </p>
-
-            <div class="hero-buttons">
-              <a href="register.html" class="btn btn-primary btn-lg"
-                >Become a donor</a
-              >
-              <a href="#features" class="btn btn-ghost btn-lg">Explore →</a>
-            </div>
-
-            <div class="stats">
-              <div><strong>8</strong><span>Blood groups</span></div>
-              <div><strong>8</strong><span>Divisions</span></div>
-              <div><strong>1</strong><span>Mission</span></div>
-            </div>
+          <div class="hero-buttons">
+            <a href="register.html" class="btn btn-primary btn-lg js-app-link"
+               data-user="feed.html" data-user-text="Go to my feed →">Become a donor</a>
+            <a href="#start" class="btn btn-ghost btn-lg">I need blood →</a>
           </div>
 
-          <div class="hero-visual fade-up delay-2">
-            <div class="drop-wrap">
-              <div class="ripple"></div>
-              <div class="ripple r2"></div>
+          <div class="stats">
+            <div><strong data-stat="donors">0</strong><span>Donors</span></div>
+            <div><strong data-stat="available">0</strong><span>Available now</span></div>
+            <div><strong data-stat="requests">0</strong><span>Blood requests</span></div>
+          </div>
+        </div>
 
-              <svg class="drop" viewBox="0 0 100 130">
-                <defs>
-                  <linearGradient id="dropGrad" x1="0" y1="0" x2="1" y2="1">
-                    <stop offset="0%" stop-color="#f87171" />
-                    <stop offset="100%" stop-color="#be123c" />
-                  </linearGradient>
-                </defs>
-                <path
-                  d="M50 5 C50 5 10 55 10 85 A40 40 0 0 0 90 85 C90 55 50 5 50 5Z"
-                  fill="url(#dropGrad)"
-                />
-                <ellipse
-                  cx="35"
-                  cy="80"
-                  rx="7"
-                  ry="12"
-                  fill="rgba(255,255,255,.35)"
-                />
-              </svg>
-
-              <span class="chip c1">A+</span>
-              <span class="chip c2">O-</span>
-              <span class="chip c3">B+</span>
-              <span class="chip c4">AB+</span>
-            </div>
-
-            <svg class="heartbeat" viewBox="0 0 300 60">
-              <polyline
-                points="0,30 80,30 95,10 110,50 125,30 140,30 150,5 160,55 170,30 300,30"
-              />
+        <div class="hero-visual fade-up delay-2">
+          <div class="drop-wrap">
+            <div class="ripple"></div>
+            <div class="ripple r2"></div>
+            <svg class="drop" viewBox="0 0 100 130">
+              <defs>
+                <linearGradient id="dropGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#f87171"/>
+                  <stop offset="100%" stop-color="#be123c"/>
+                </linearGradient>
+              </defs>
+              <path d="M50 5 C50 5 10 55 10 85 A40 40 0 0 0 90 85 C90 55 50 5 50 5Z" fill="url(#dropGrad)"/>
+              <ellipse cx="35" cy="80" rx="7" ry="12" fill="rgba(255,255,255,.35)"/>
             </svg>
+            <span class="chip c1">A+</span>
+            <span class="chip c2">O-</span>
+            <span class="chip c3">B+</span>
+            <span class="chip c4">AB+</span>
+          </div>
+          <svg class="heartbeat" viewBox="0 0 300 60">
+            <polyline points="0,30 80,30 95,10 110,50 125,30 140,30 150,5 160,55 170,30 300,30"/>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CHOOSE YOUR PATH ===== -->
+    <section id="start" class="section">
+      <div class="container">
+        <h2 class="section-title reveal">What brings you here?</h2>
+        <p class="section-sub reveal">Pick your path. Both start with a free account that takes less than a minute.</p>
+
+        <div class="paths">
+          <div class="path-card need reveal">
+            <div class="path-icon">🆘</div>
+            <h3>I need blood</h3>
+            <p>Get help from donors near you, fast.</p>
+            <ul class="path-steps">
+              <li><span>1</span> Create a free account</li>
+              <li><span>2</span> Post a blood request with the group, location and "Urgent" tag</li>
+              <li><span>3</span> Donors comment on your post or call you directly</li>
+            </ul>
+            <a href="register.html" class="btn btn-white btn-lg js-app-link"
+               data-user="feed.html">Post a blood request</a>
+          </div>
+
+          <div class="path-card give reveal" style="transition-delay:.15s">
+            <div class="path-icon">🩸</div>
+            <h3>I want to donate</h3>
+            <p>Be ready when someone near you needs your blood group.</p>
+            <ul class="path-steps">
+              <li><span>1</span> Sign up with your blood group and division</li>
+              <li><span>2</span> Turn on "Available to donate" in your profile</li>
+              <li><span>3</span> Check requests on the feed and respond</li>
+            </ul>
+            <a href="register.html" class="btn btn-primary btn-lg js-app-link"
+               data-user="profile.html" data-user-text="Update my profile">Become a donor</a>
           </div>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <!-- ===== FEATURES ===== -->
-      <section id="features" class="section">
-        <div class="container">
-          <h2 class="section-title reveal">What you can do</h2>
-          <div class="cards">
-            <div class="card reveal">
-              <div class="card-icon">👤</div>
-              <h3>Donor profiles</h3>
-              <p>
-                Show your blood group, district and when you last donated. Let
-                people know you're available.
-              </p>
-            </div>
-            <div class="card reveal" style="transition-delay: 0.15s">
-              <div class="card-icon">📝</div>
-              <h3>Requests & comments</h3>
-              <p>
-                Post urgent blood requests or donation stories, and reply in the
-                comments to help.
-              </p>
-            </div>
-            <div class="card reveal" style="transition-delay: 0.3s">
-              <div class="card-icon">❤️</div>
-              <h3>Like & follow</h3>
-              <p>
-                Like posts to boost them, and follow donors to see their
-                activity in your feed.
-              </p>
-            </div>
+    <!-- ===== LATEST REQUESTS (public) ===== -->
+    <section id="requests" class="section section-alt">
+      <div class="container">
+        <h2 class="section-title reveal">Latest blood requests</h2>
+        <p class="section-sub reveal">Real requests from our community. Someone may need your blood group right now.</p>
+
+        <div class="req-grid" id="latestRequests">
+          <div class="skeleton" style="height:220px"></div>
+          <div class="skeleton" style="height:220px"></div>
+          <div class="skeleton" style="height:220px"></div>
+        </div>
+
+        <p class="lock-note reveal">🔒 To comment, like, or see donor phone numbers,
+          <a href="register.html" class="js-app-link" data-user="feed.html" data-user-text="open your feed">create a free account</a>.
+        </p>
+      </div>
+    </section>
+
+    <!-- ===== HOW IT WORKS (4 steps) ===== -->
+    <section id="how" class="section">
+      <div class="container">
+        <h2 class="section-title reveal">Get started in 4 easy steps</h2>
+        <div class="timeline">
+          <div class="t-step reveal">
+            <div class="step-num">1</div>
+            <h3>Create an account</h3>
+            <p>Just your name, blood group and division.</p>
+            <a href="register.html" class="t-link js-app-link" data-user="feed.html" data-user-text="Done ✓">Join now →</a>
+          </div>
+          <div class="t-step reveal" style="transition-delay:.1s">
+            <div class="step-num">2</div>
+            <h3>Complete your profile</h3>
+            <p>Add your phone and last donation date, and set yourself as available.</p>
+          </div>
+          <div class="t-step reveal" style="transition-delay:.2s">
+            <div class="step-num">3</div>
+            <h3>Post or browse</h3>
+            <p>Share a request or story, or check the feed for your blood group.</p>
+          </div>
+          <div class="t-step reveal" style="transition-delay:.3s">
+            <div class="step-num">4</div>
+            <h3>Connect & save a life</h3>
+            <p>Comment, follow donors, or call them directly.</p>
           </div>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <!-- ===== HOW IT WORKS ===== -->
-      <section id="how" class="section section-alt">
-        <div class="container">
-          <h2 class="section-title reveal">How it works</h2>
-          <div class="steps">
-            <div class="step reveal">
-              <div class="step-num">1</div>
-              <h3>Create an account</h3>
-              <p>Sign up with your blood group and district.</p>
-            </div>
-            <div class="step reveal" style="transition-delay: 0.15s">
-              <div class="step-num">2</div>
-              <h3>Post or find a request</h3>
-              <p>Share a need or browse the feed by blood group.</p>
-            </div>
-            <div class="step reveal" style="transition-delay: 0.3s">
-              <div class="step-num">3</div>
-              <h3>Connect & donate</h3>
-              <p>Comment, follow, and save a life.</p>
-            </div>
+    <!-- ===== FEATURES ===== -->
+    <section id="features" class="section section-alt">
+      <div class="container">
+        <h2 class="section-title reveal">What you can do</h2>
+        <div class="cards">
+          <div class="card reveal">
+            <div class="card-icon">👤</div>
+            <h3>Donor profiles</h3>
+            <p>Show your blood group, division and last donation, and let people know you're available.</p>
+          </div>
+          <div class="card reveal" style="transition-delay:.15s">
+            <div class="card-icon">📝</div>
+            <h3>Requests & comments</h3>
+            <p>Post urgent blood requests or donation stories, and reply in the comments to help.</p>
+          </div>
+          <div class="card reveal" style="transition-delay:.3s">
+            <div class="card-icon">❤️</div>
+            <h3>Like & follow</h3>
+            <p>Like posts to show support, and follow donors you trust.</p>
+          </div>
+          <div class="card reveal" style="transition-delay:.45s">
+            <div class="card-icon">🔍</div>
+            <h3>Find donors</h3>
+            <p>Filter donors by blood group, division and availability, then call them in one tap.</p>
           </div>
         </div>
-      </section>
-    </main>
+      </div>
+    </section>
 
-    <footer class="footer">
-      <p>
-        © 2026 <strong>RoktoBondhu</strong> · Made with ❤️ for CodeAlpha Task 2
-      </p>
-    </footer>
+    <!-- ===== FAQ ===== -->
+    <section id="faq" class="section">
+      <div class="container">
+        <h2 class="section-title reveal">Questions? We've got answers</h2>
+        <div class="faq reveal">
+          <details>
+            <summary>Do I need an account?</summary>
+            <p>You can read the latest blood requests on this page without an account. To post a request, comment, like, follow donors or see donor phone numbers, create a free account. It takes under a minute.</p>
+          </details>
+          <details>
+            <summary>Is RoktoBondhu free?</summary>
+            <p>Yes, it's completely free for donors and patients. Never pay anyone for blood through this app.</p>
+          </details>
+          <details>
+            <summary>How do I find a donor quickly?</summary>
+            <p>Log in, open <b>Find donors</b>, choose the blood group and division, turn on "Available only", then call a donor directly. You can also post an urgent request on the feed.</p>
+          </details>
+          <details>
+            <summary>Who can see my phone number?</summary>
+            <p>Only logged-in users, and only if you add one. You can change or remove it anytime from <b>Edit profile</b>.</p>
+          </details>
+          <details>
+            <summary>Who can donate blood?</summary>
+            <p>Generally healthy adults can donate, with a gap of a few months between donations. Rules on age, weight and health differ, so always confirm with the hospital or blood bank before donating.</p>
+          </details>
+        </div>
+      </div>
+    </section>
 
-    <script src="js/main.js"></script>
-  </body>
+    <!-- ===== FINAL CTA ===== -->
+    <section class="section" style="padding-top:0">
+      <div class="container">
+        <div class="cta reveal">
+          <span class="auth-bubble b1"></span>
+          <span class="auth-bubble b2"></span>
+          <h2>Ready to save a life? 🩸</h2>
+          <p>Join RoktoBondhu today. It's free and takes less than a minute.</p>
+          <div class="hero-buttons" style="justify-content:center">
+            <a href="register.html" class="btn btn-white btn-lg js-app-link"
+               data-user="feed.html" data-user-text="Open my feed →">Create free account</a>
+            <a href="login.html" class="btn btn-lg cta-login" id="ctaLogin">Log in</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-links">
+      <a href="#how">How it works</a>
+      <a href="#requests">Requests</a>
+      <a href="#faq">FAQ</a>
+      <a href="login.html">Login</a>
+    </div>
+    <p>© 2026 <strong>RoktoBondhu</strong> · Made with ❤️ for CodeAlpha Task 2</p>
+  </footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/main.js"></script>
+</body>
 </html>

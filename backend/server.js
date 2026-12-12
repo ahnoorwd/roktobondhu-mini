@@ -1,4 +1,6 @@
 require('dotenv').config();
+const User = require('./models/User');
+const Post = require('./models/Post');
 const express = require('express');
 const cors = require('cors');
 const path = require('path');
@@ -23,6 +25,20 @@ app.use(express.json());  // read JSON data from requests
 
 app.get('/api/health', (req, res) => {
   res.json({ status: 'ok', app: 'RoktoBondhu Mini' });
+});
+
+// public numbers for the landing page
+app.get('/api/stats', async (req, res) => {
+  try {
+    const [donors, available, requests] = await Promise.all([
+      User.countDocuments(),
+      User.countDocuments({ available: true }),
+      Post.countDocuments({ type: 'request' }),
+    ]);
+    res.json({ donors, available, requests });
+  } catch (err) {
+    res.status(500).json({ message: 'Server error' });
+  }
 });
 
 // 3b. API routes
