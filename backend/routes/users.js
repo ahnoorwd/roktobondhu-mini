@@ -51,6 +51,27 @@ router.put('/me', auth, async (req, res) => {
   }
 });
 
+// ===== PUT /api/users/me/avatar  (upload / change profile photo) =====
+router.put('/me/avatar', auth, async (req, res) => {
+  try {
+    const { avatar } = req.body;
+    const isImage = /^data:image\/(png|jpe?g|webp);base64,/.test(avatar || '');
+
+    if (avatar !== '' && !isImage) {
+      return res.status(400).json({ message: 'Please upload a JPG, PNG or WEBP image' });
+    }
+    if (avatar.length > 400 * 1024) {
+      return res.status(400).json({ message: 'Image is too large' });
+    }
+
+    const user = await User.findByIdAndUpdate(req.userId, { avatar }, { new: true });
+    res.json(user);
+  } catch (err) {
+    res.status(500).json({ message: 'Server error', error: err.message });
+  }
+});
+
+
 // ===== GET /api/users/:id  (view a profile) =====
 router.get('/:id', async (req, res) => {
   try {

@@ -14,6 +14,11 @@ const userSchema = new mongoose.Schema(
     lastDonation: { type: Date, default: null },
     available:  { type: Boolean, default: true },
 
+
+        available:  { type: Boolean, default: true },
+    avatar:     { type: String, default: '' }, // profile photo (small image as text)
+
+
     // follow system: lists of user IDs
     followers: [{ type: mongoose.Schema.Types.ObjectId, ref: 'User' }],
     following: [{ type: mongoose.Schema.Types.ObjectId, ref: 'User' }],

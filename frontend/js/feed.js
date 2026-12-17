@@ -15,16 +15,16 @@ let filterType = '';
 postBlood.innerHTML = optionsHtml(BLOOD_GROUPS, 'Blood group needed');
 postLocation.innerHTML = optionsHtml(DIVISIONS, 'Location');
 filterBlood.innerHTML = optionsHtml(BLOOD_GROUPS, 'All blood groups');
-document.getElementById('composerAvatar').textContent = initials(getUser()?.name);
+document.getElementById('composerAvatar').innerHTML = avatarInner(getUser() || {});
 
 // ===== my card =====
 async function loadMe() {
   try {
     const me = await api('/auth/me');
     saveAuth(getToken(), me);
-    document.getElementById('composerAvatar').textContent = initials(me.name);
+        document.getElementById('composerAvatar').innerHTML = avatarInner(me);
     document.getElementById('meCard').innerHTML = `
-      <div class="avatar lg">${initials(me.name)}</div>
+            <div class="avatar lg">${avatarInner(me)}</div>
       <h3>${escapeHtml(me.name)}</h3>
       <p class="muted"><span class="blood-tag">${me.bloodGroup}</span> · ${escapeHtml(me.district)}</p>
       <span class="status ${me.available ? 'on' : 'off'}">${me.available ? 'Available to donate' : 'Not available'}</span>

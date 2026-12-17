@@ -17,7 +17,7 @@ function postHTML(p) {
   return `
   <article class="post ${p.type === 'request' && p.urgent ? 'urgent' : ''}" data-id="${p._id}">
     <div class="post-head">
-      <a href="profile.html?id=${author._id}" class="avatar">${initials(author.name)}</a>
+            <a href="profile.html?id=${author._id}" class="avatar">${avatarInner(author)}</a>
       <div class="post-meta">
         <a href="profile.html?id=${author._id}" class="post-author">${escapeHtml(author.name)}</a>
         <span class="post-sub">
@@ -52,8 +52,7 @@ function commentHTML(c) {
   const author = c.author || { name: 'Deleted user' };
   return `
   <div class="comment" data-cid="${c._id}">
-    <a href="profile.html?id=${author._id}" class="avatar sm">${initials(author.name)}</a>
-    <div class="comment-body">
+    <a href="profile.html?id=${author._id}" class="avatar sm">${avatarInner(author)}</a>    <div class="comment-body">
       <a href="profile.html?id=${author._id}" class="comment-author">${escapeHtml(author.name)}</a>
       ${author.bloodGroup ? `<span class="blood-tag">${author.bloodGroup}</span>` : ''}
       <p>${escapeHtml(c.text)}</p>

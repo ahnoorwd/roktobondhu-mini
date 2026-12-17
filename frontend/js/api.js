@@ -99,5 +99,35 @@ function timeAgo(date) {
 const formatDate = (d) =>
   new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
 
+// show the photo if the user has one, otherwise their initials
+const avatarInner = (u = {}) =>
+  u.avatar
+    ? `<img src="${escapeHtml(u.avatar)}" alt="${escapeHtml(u.name || '')}">`
+    : initials(u.name);
+
+// crop a picked image to a square and shrink it before upload
+function resizeImage(file, size = 256) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => {
+      const img = new Image();
+      img.onload = () => {
+        const canvas = document.createElement('canvas');
+        canvas.width = canvas.height = size;
+        const min = Math.min(img.width, img.height);
+        const sx = (img.width - min) / 2;
+        const sy = (img.height - min) / 2;
+        canvas.getContext('2d').drawImage(img, sx, sy, min, min, 0, 0, size, size);
+        resolve(canvas.toDataURL('image/jpeg', 0.85));
+      };
+      img.onerror = () => reject(new Error('Could not read this image'));
+      img.src = reader.result;
+    };
+    reader.onerror = () => reject(new Error('Could not read this file'));
+    reader.readAsDataURL(file);
+  });
+}
+
+
 // logout button (on any page that has one)
 document.getElementById('logoutBtn')?.addEventListener('click', logout);

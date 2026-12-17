@@ -40,7 +40,14 @@ async function loadProfile() {
     profileCard.innerHTML = `
       <div class="profile-cover"></div>
       <div class="profile-body">
-        <div class="avatar xl">${initials(user.name)}</div>
+                <div class="avatar-wrap">
+          <div class="avatar xl" id="profileAvatar">${avatarInner(user)}</div>
+          ${isMe ? `
+            <label class="avatar-add" title="Change photo">
+              +
+              <input type="file" id="avatarInput" accept="image/png, image/jpeg, image/webp" hidden>
+            </label>` : ''}
+        </div>
         <div class="profile-top">
           <div>
             <h1>${escapeHtml(user.name)}</h1>
@@ -168,6 +175,36 @@ document.getElementById('editForm').addEventListener('submit', async (e) => {
     saveBtn.textContent = 'Save changes';
   }
 });
+
+// ===== 5. change profile photo =====
+profileCard.addEventListener('change', async (e) => {
+  if (e.target.id !== 'avatarInput') return;
+  const file = e.target.files[0];
+  if (!file) return;
+
+  if (!file.type.startsWith('image/')) return showToast('Please choose an image file', 'error');
+  if (file.size > 5 * 1024 * 1024) return showToast('Image must be smaller than 5 MB', 'error');
+
+  const avatarEl = document.getElementById('profileAvatar');
+  try {
+    const dataUrl = await resizeImage(file);
+    avatarEl.innerHTML = `<img src="${dataUrl}" alt="">`; // instant preview
+    avatarEl.classList.add('uploading');
+
+    const updated = await api('/users/me/avatar', { method: 'PUT', body: { avatar: dataUrl } });
+    saveAuth(getToken(), updated);
+    profileUser = { ...profileUser, avatar: updated.avatar };
+    showToast('Photo updated 📸');
+    loadUserPosts(); // show the new photo on my posts
+  } catch (err) {
+    avatarEl.innerHTML = avatarInner(profileUser); // undo the preview
+    showToast(err.message, 'error');
+  } finally {
+    avatarEl.classList.remove('uploading');
+    e.target.value = '';
+  }
+});
+
 
 // ===== start =====
 setupPostEvents(postsList);

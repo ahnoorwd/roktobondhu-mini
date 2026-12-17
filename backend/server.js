@@ -12,8 +12,12 @@ const app = express();
 connectDB();
 
 // 2. middleware
-app.use(cors());          // allow requests from the browser
-app.use(express.json());  // read JSON data from requests
+app.use(cors()); 
+app.use(express.json({ limit: '1mb' })); // allow small profile photos 
+// allow requests from the browser
+// app.use(express.json());  // read JSON data from requests
+
+
 
 // // 3. test route
 // app.get('/api/health', (req, res) => {

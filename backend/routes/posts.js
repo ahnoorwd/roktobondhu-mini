@@ -6,7 +6,8 @@ const auth = require('../middleware/auth');
 
 const router = express.Router();
 
-const AUTHOR_FIELDS = 'name bloodGroup district';
+// const AUTHOR_FIELDS = 'name bloodGroup district';
+const AUTHOR_FIELDS = 'name bloodGroup district avatar';
 
 // ===== GET /api/posts  (feed) =====
 router.get('/', async (req, res) => {
@@ -107,7 +108,7 @@ router.get('/:id/comments', async (req, res) => {
       return res.status(400).json({ message: 'Invalid post ID' });
     }
     const comments = await Comment.find({ post: req.params.id })
-      .populate('author', 'name bloodGroup')
+      .populate('author', 'name bloodGroup avatar')
       .sort({ createdAt: 1 }); // oldest first, like a conversation
 
     res.json(comments);
@@ -133,7 +134,7 @@ router.post('/:id/comments', auth, async (req, res) => {
     const comment = await Comment.create({
       post: post._id, author: req.userId, text,
     });
-    await comment.populate('author', 'name bloodGroup');
+    await comment.populate('author', 'name bloodGroup avatar');
 
     res.status(201).json(comment);
   } catch (err) {

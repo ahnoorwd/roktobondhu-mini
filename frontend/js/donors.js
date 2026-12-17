@@ -19,7 +19,7 @@ function donorHTML(u, i) {
   <div class="donor-card" style="animation-delay:${i * 0.05}s">
     ${isMe ? '<span class="you-tag">You</span>' : ''}
     <span class="donor-blood">${u.bloodGroup}</span>
-    <div class="avatar lg">${initials(u.name)}</div>
+    <div class="avatar lg">${avatarInner(u)}</div>
     <h3>${escapeHtml(u.name)}</h3>
     <p class="muted">📍 ${escapeHtml(u.district)}</p>
     <span class="status ${u.available ? 'on' : 'off'}">${u.available ? 'Available' : 'Not available'}</span>
